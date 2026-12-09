@@ -1,0 +1,113 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/manor/wall.tres" id="1"]
+
+[ext_resource type="Material" path="res://assets/materials/manor/wainscot.tres" id="2"]
+
+[ext_resource type="Material" path="res://assets/materials/manor/trim.tres" id="3"]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/manor_door.tscn" id="4"]
+
+[ext_resource type="PackedScene" path="res://scenes/architecture/manor_test_landing.tscn" id="5"]
+
+[sub_resource type="BoxMesh" id="LeftWallMesh"]
+material = ExtResource("1")
+size = Vector3(2.26, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="LeftWallShape"]
+size = Vector3(2.26, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="LeftWainscotMesh"]
+material = ExtResource("2")
+size = Vector3(2.06, 0.9, 0.016)
+
+[sub_resource type="BoxMesh" id="LeftBaseboardMesh"]
+material = ExtResource("3")
+size = Vector3(2.06, 0.12, 0.045)
+
+[sub_resource type="BoxMesh" id="LeftTopRailMesh"]
+material = ExtResource("3")
+size = Vector3(2.06, 0.1, 0.055)
+
+[sub_resource type="BoxMesh" id="RightWallMesh"]
+material = ExtResource("1")
+size = Vector3(2.26, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="RightWallShape"]
+size = Vector3(2.26, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="RightWainscotMesh"]
+material = ExtResource("2")
+size = Vector3(2.06, 0.9, 0.016)
+
+[sub_resource type="BoxMesh" id="RightBaseboardMesh"]
+material = ExtResource("3")
+size = Vector3(2.06, 0.12, 0.045)
+
+[sub_resource type="BoxMesh" id="RightTopRailMesh"]
+material = ExtResource("3")
+size = Vector3(2.06, 0.1, 0.055)
+
+[sub_resource type="BoxMesh" id="LintelMesh"]
+material = ExtResource("1")
+size = Vector3(1.48, 0.6, 0.2)
+
+[sub_resource type="BoxShape3D" id="LintelShape"]
+size = Vector3(1.48, 0.6, 0.2)
+
+[node name="SouthWallWithManorDoor" type="Node3D"]
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-1.87, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftWall"]
+mesh = SubResource("LeftWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("LeftWallShape")
+
+[node name="LeftWainscot" type="MeshInstance3D" parent="."]
+position = Vector3(-1.77, 0.5, -0.106)
+mesh = SubResource("LeftWainscotMesh")
+
+[node name="LeftBaseboard" type="MeshInstance3D" parent="."]
+position = Vector3(-1.77, 0.06, -0.127)
+mesh = SubResource("LeftBaseboardMesh")
+
+[node name="LeftTopRail" type="MeshInstance3D" parent="."]
+position = Vector3(-1.77, 0.95, -0.13)
+mesh = SubResource("LeftTopRailMesh")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+position = Vector3(1.87, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightWall"]
+mesh = SubResource("RightWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("RightWallShape")
+
+[node name="RightWainscot" type="MeshInstance3D" parent="."]
+position = Vector3(1.77, 0.5, -0.106)
+mesh = SubResource("RightWainscotMesh")
+
+[node name="RightBaseboard" type="MeshInstance3D" parent="."]
+position = Vector3(1.77, 0.06, -0.127)
+mesh = SubResource("RightBaseboardMesh")
+
+[node name="RightTopRail" type="MeshInstance3D" parent="."]
+position = Vector3(1.77, 0.95, -0.13)
+mesh = SubResource("RightTopRailMesh")
+
+[node name="Lintel" type="StaticBody3D" parent="."]
+position = Vector3(0, 2.7, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Lintel"]
+mesh = SubResource("LintelMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lintel"]
+shape = SubResource("LintelShape")
+
+[node name="ManorDoor" parent="." instance=ExtResource("4")]
+
+[node name="TemporaryLanding" parent="." instance=ExtResource("5")]

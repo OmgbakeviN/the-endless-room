@@ -1,0 +1,465 @@
+[gd_scene load_steps=41 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/level_01/greybox_loop_door.tscn" id="Door"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/endless_room/olive_plaster.jpg" id="WallTex"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/endless_room/walnut_floor.jpg" id="FloorTex"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/endless_room/ivory_plaster.jpg" id="CeilingTex"]
+
+[sub_resource type="StandardMaterial3D" id="CorridorWall"]
+albedo_color = Color(0.65, 0.63, 0.55, 1)
+roughness = 0.9
+albedo_texture = ExtResource("WallTex")
+uv1_triplanar = true
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+
+
+[sub_resource type="StandardMaterial3D" id="CorridorFloor"]
+albedo_color = Color(0.72, 0.68, 0.60, 1)
+roughness = 0.9
+albedo_texture = ExtResource("FloorTex")
+uv1_triplanar = true
+uv1_scale = Vector3(0.52, 0.52, 0.52)
+
+
+[sub_resource type="StandardMaterial3D" id="CorridorCeiling"]
+albedo_color = Color(0.65, 0.60, 0.52, 1)
+roughness = 0.9
+albedo_texture = ExtResource("CeilingTex")
+uv1_triplanar = true
+uv1_scale = Vector3(0.55, 0.55, 0.55)
+
+
+[sub_resource type="BoxMesh" id="Box0"]
+material = SubResource("CorridorFloor")
+size = Vector3(1.6, 0.2, 3.6)
+
+[sub_resource type="BoxShape3D" id="Shape0"]
+size = Vector3(1.6, 0.2, 3.6)
+
+[sub_resource type="BoxMesh" id="Box1"]
+material = SubResource("CorridorCeiling")
+size = Vector3(1.8, 0.2, 3.6)
+
+[sub_resource type="BoxShape3D" id="Shape1"]
+size = Vector3(1.8, 0.2, 3.6)
+
+[sub_resource type="BoxMesh" id="Box2"]
+material = SubResource("CorridorWall")
+size = Vector3(0.2, 2.6, 3.6)
+
+[sub_resource type="BoxShape3D" id="Shape2"]
+size = Vector3(0.2, 2.6, 3.6)
+
+[sub_resource type="BoxMesh" id="Box3"]
+material = SubResource("CorridorWall")
+size = Vector3(1.8, 2.6, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape3"]
+size = Vector3(1.8, 2.6, 0.2)
+
+[sub_resource type="BoxMesh" id="Box4"]
+material = SubResource("CorridorFloor")
+size = Vector3(1.6, 0.2, 4.2)
+
+[sub_resource type="BoxShape3D" id="Shape4"]
+size = Vector3(1.6, 0.2, 4.2)
+
+[sub_resource type="BoxMesh" id="Box5"]
+material = SubResource("CorridorCeiling")
+size = Vector3(1.8, 0.2, 4.2)
+
+[sub_resource type="BoxShape3D" id="Shape5"]
+size = Vector3(1.8, 0.2, 4.2)
+
+[sub_resource type="BoxMesh" id="Box6"]
+material = SubResource("CorridorWall")
+size = Vector3(0.2, 2.6, 4.2)
+
+[sub_resource type="BoxShape3D" id="Shape6"]
+size = Vector3(0.2, 2.6, 4.2)
+
+[sub_resource type="BoxMesh" id="Box7"]
+material = SubResource("CorridorWall")
+size = Vector3(0.2, 2.6, 2.6)
+
+[sub_resource type="BoxShape3D" id="Shape7"]
+size = Vector3(0.2, 2.6, 2.6)
+
+[sub_resource type="BoxMesh" id="Box8"]
+material = SubResource("CorridorFloor")
+size = Vector3(1.8, 0.2, 1.6)
+
+[sub_resource type="BoxShape3D" id="Shape8"]
+size = Vector3(1.8, 0.2, 1.6)
+
+[sub_resource type="BoxMesh" id="Box9"]
+material = SubResource("CorridorCeiling")
+size = Vector3(1.8, 0.2, 1.8)
+
+[sub_resource type="BoxShape3D" id="Shape9"]
+size = Vector3(1.8, 0.2, 1.8)
+
+[sub_resource type="BoxMesh" id="Box10"]
+material = SubResource("CorridorWall")
+size = Vector3(3.6, 2.6, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape10"]
+size = Vector3(3.6, 2.6, 0.2)
+
+[sub_resource type="BoxMesh" id="Box11"]
+material = SubResource("CorridorWall")
+size = Vector3(0.2, 2.6, 1.8)
+
+[sub_resource type="BoxShape3D" id="Shape11"]
+size = Vector3(0.2, 2.6, 1.8)
+
+[sub_resource type="BoxShape3D" id="Shape12"]
+size = Vector3(0.62, 2.3, 1.55)
+
+[sub_resource type="BoxMesh" id="MVestFloor"]
+material = SubResource("CorridorFloor")
+size = Vector3(1.8, 0.2, 1.6)
+
+[sub_resource type="BoxShape3D" id="SVestFloor"]
+size = Vector3(1.8, 0.2, 1.6)
+
+[sub_resource type="BoxMesh" id="MVestCeiling"]
+material = SubResource("CorridorCeiling")
+size = Vector3(1.8, 0.2, 1.8)
+
+[sub_resource type="BoxShape3D" id="SVestCeiling"]
+size = Vector3(1.8, 0.2, 1.8)
+
+[sub_resource type="BoxMesh" id="MVestSide"]
+material = SubResource("CorridorWall")
+size = Vector3(1.8, 2.6, 0.2)
+
+[sub_resource type="BoxShape3D" id="SVestSide"]
+size = Vector3(1.8, 2.6, 0.2)
+
+[sub_resource type="BoxMesh" id="MVestBack"]
+material = SubResource("CorridorWall")
+size = Vector3(0.2, 2.6, 1.8)
+
+[sub_resource type="BoxShape3D" id="SVestBack"]
+size = Vector3(0.2, 2.6, 1.8)
+
+[node name="TransitionCorridors" type="Node3D"]
+
+[node name="CentralFloor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.1, 5.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="CentralFloor"]
+mesh = SubResource("Box0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CentralFloor"]
+shape = SubResource("Shape0")
+
+[node name="CentralCeiling" type="StaticBody3D" parent="."]
+position = Vector3(0, 2.65, 5.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="CentralCeiling"]
+mesh = SubResource("Box1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CentralCeiling"]
+shape = SubResource("Shape1")
+
+[node name="CentralLeft" type="StaticBody3D" parent="."]
+position = Vector3(-0.9, 1.3, 5.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="CentralLeft"]
+mesh = SubResource("Box2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CentralLeft"]
+shape = SubResource("Shape2")
+
+[node name="CentralRight" type="StaticBody3D" parent="."]
+position = Vector3(0.9, 1.3, 5.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="CentralRight"]
+mesh = SubResource("Box2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CentralRight"]
+shape = SubResource("Shape2")
+
+[node name="CentralBack" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.3, 7.65)
+
+[node name="Mesh" type="MeshInstance3D" parent="CentralBack"]
+mesh = SubResource("Box3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CentralBack"]
+shape = SubResource("Shape3")
+
+[node name="ReturnSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.03, 6.5)
+
+[node name="AnomalyCorridor" type="Node3D" parent="."]
+position = Vector3(-1, 0, 0)
+
+[node name="StraightFloor" type="StaticBody3D" parent="AnomalyCorridor"]
+position = Vector3(-2.5, -0.1, 6.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="AnomalyCorridor/StraightFloor"]
+mesh = SubResource("Box4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnomalyCorridor/StraightFloor"]
+shape = SubResource("Shape4")
+
+[node name="StraightCeiling" type="StaticBody3D" parent="AnomalyCorridor"]
+position = Vector3(-2.5, 2.65, 6.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="AnomalyCorridor/StraightCeiling"]
+mesh = SubResource("Box5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnomalyCorridor/StraightCeiling"]
+shape = SubResource("Shape5")
+
+[node name="InnerWall" type="StaticBody3D" parent="AnomalyCorridor"]
+position = Vector3(-1.6, 1.3, 6.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="AnomalyCorridor/InnerWall"]
+mesh = SubResource("Box6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnomalyCorridor/InnerWall"]
+shape = SubResource("Shape6")
+
+[node name="OuterWall" type="StaticBody3D" parent="AnomalyCorridor"]
+position = Vector3(-3.4, 1.3, 5.3)
+
+[node name="Mesh" type="MeshInstance3D" parent="AnomalyCorridor/OuterWall"]
+mesh = SubResource("Box7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnomalyCorridor/OuterWall"]
+shape = SubResource("Shape7")
+
+[node name="BranchFloor" type="StaticBody3D" parent="AnomalyCorridor"]
+position = Vector3(-4.2, -0.1, 7.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="AnomalyCorridor/BranchFloor"]
+mesh = SubResource("Box8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnomalyCorridor/BranchFloor"]
+shape = SubResource("Shape8")
+
+[node name="BranchCeiling" type="StaticBody3D" parent="AnomalyCorridor"]
+position = Vector3(-4.2, 2.65, 7.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="AnomalyCorridor/BranchCeiling"]
+mesh = SubResource("Box9")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnomalyCorridor/BranchCeiling"]
+shape = SubResource("Shape9")
+
+[node name="FarWall" type="StaticBody3D" parent="AnomalyCorridor"]
+position = Vector3(-3.4, 1.3, 8.3)
+
+[node name="Mesh" type="MeshInstance3D" parent="AnomalyCorridor/FarWall"]
+mesh = SubResource("Box10")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnomalyCorridor/FarWall"]
+shape = SubResource("Shape10")
+
+[node name="BranchFront" type="StaticBody3D" parent="AnomalyCorridor"]
+position = Vector3(-4.2, 1.3, 6.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="AnomalyCorridor/BranchFront"]
+mesh = SubResource("Box3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnomalyCorridor/BranchFront"]
+shape = SubResource("Shape3")
+
+[node name="Light" type="OmniLight3D" parent="AnomalyCorridor"]
+position = Vector3(-2.5, 2.25, 6.8)
+light_energy = 0.25
+omni_range = 5.0
+light_color = Color(0.82, 0.76, 0.65, 1)
+
+[node name="NormalCorridor" type="Node3D" parent="."]
+position = Vector3(1, 0, 0)
+
+[node name="StraightFloor" type="StaticBody3D" parent="NormalCorridor"]
+position = Vector3(2.5, -0.1, 6.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="NormalCorridor/StraightFloor"]
+mesh = SubResource("Box4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NormalCorridor/StraightFloor"]
+shape = SubResource("Shape4")
+
+[node name="StraightCeiling" type="StaticBody3D" parent="NormalCorridor"]
+position = Vector3(2.5, 2.65, 6.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="NormalCorridor/StraightCeiling"]
+mesh = SubResource("Box5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NormalCorridor/StraightCeiling"]
+shape = SubResource("Shape5")
+
+[node name="InnerWall" type="StaticBody3D" parent="NormalCorridor"]
+position = Vector3(1.6, 1.3, 6.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="NormalCorridor/InnerWall"]
+mesh = SubResource("Box6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NormalCorridor/InnerWall"]
+shape = SubResource("Shape6")
+
+[node name="OuterWall" type="StaticBody3D" parent="NormalCorridor"]
+position = Vector3(3.4, 1.3, 5.3)
+
+[node name="Mesh" type="MeshInstance3D" parent="NormalCorridor/OuterWall"]
+mesh = SubResource("Box7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NormalCorridor/OuterWall"]
+shape = SubResource("Shape7")
+
+[node name="BranchFloor" type="StaticBody3D" parent="NormalCorridor"]
+position = Vector3(4.2, -0.1, 7.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="NormalCorridor/BranchFloor"]
+mesh = SubResource("Box8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NormalCorridor/BranchFloor"]
+shape = SubResource("Shape8")
+
+[node name="BranchCeiling" type="StaticBody3D" parent="NormalCorridor"]
+position = Vector3(4.2, 2.65, 7.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="NormalCorridor/BranchCeiling"]
+mesh = SubResource("Box9")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NormalCorridor/BranchCeiling"]
+shape = SubResource("Shape9")
+
+[node name="FarWall" type="StaticBody3D" parent="NormalCorridor"]
+position = Vector3(3.4, 1.3, 8.3)
+
+[node name="Mesh" type="MeshInstance3D" parent="NormalCorridor/FarWall"]
+mesh = SubResource("Box10")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NormalCorridor/FarWall"]
+shape = SubResource("Shape10")
+
+[node name="BranchFront" type="StaticBody3D" parent="NormalCorridor"]
+position = Vector3(4.2, 1.3, 6.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="NormalCorridor/BranchFront"]
+mesh = SubResource("Box3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NormalCorridor/BranchFront"]
+shape = SubResource("Shape3")
+
+[node name="Light" type="OmniLight3D" parent="NormalCorridor"]
+position = Vector3(2.5, 2.25, 6.8)
+light_energy = 0.25
+omni_range = 5.0
+light_color = Color(0.82, 0.76, 0.65, 1)
+
+[node name="EntryLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.25, 5.8)
+light_energy = 0.25
+omni_range = 5.0
+light_color = Color(0.82, 0.76, 0.65, 1)
+
+
+[node name="VestibuleFloor" type="StaticBody3D" parent="AnomalyCorridor"]
+position = Vector3(-5.95, -0.1, 7.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="AnomalyCorridor/VestibuleFloor"]
+mesh = SubResource("MVestFloor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnomalyCorridor/VestibuleFloor"]
+shape = SubResource("SVestFloor")
+
+[node name="VestibuleCeiling" type="StaticBody3D" parent="AnomalyCorridor"]
+position = Vector3(-5.95, 2.65, 7.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="AnomalyCorridor/VestibuleCeiling"]
+mesh = SubResource("MVestCeiling")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnomalyCorridor/VestibuleCeiling"]
+shape = SubResource("SVestCeiling")
+
+[node name="VestibuleFront" type="StaticBody3D" parent="AnomalyCorridor"]
+position = Vector3(-5.95, 1.3, 6.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="AnomalyCorridor/VestibuleFront"]
+mesh = SubResource("MVestSide")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnomalyCorridor/VestibuleFront"]
+shape = SubResource("SVestSide")
+
+[node name="VestibuleBack" type="StaticBody3D" parent="AnomalyCorridor"]
+position = Vector3(-5.95, 1.3, 8.3)
+
+[node name="Mesh" type="MeshInstance3D" parent="AnomalyCorridor/VestibuleBack"]
+mesh = SubResource("MVestSide")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnomalyCorridor/VestibuleBack"]
+shape = SubResource("SVestSide")
+
+[node name="VestibuleEnd" type="StaticBody3D" parent="AnomalyCorridor"]
+position = Vector3(-6.85, 1.3, 7.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="AnomalyCorridor/VestibuleEnd"]
+mesh = SubResource("MVestBack")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnomalyCorridor/VestibuleEnd"]
+shape = SubResource("SVestBack")
+
+[node name="LoopDoor" parent="AnomalyCorridor" instance=ExtResource("Door")]
+position = Vector3(-5.2, 0, 7.4)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="VestibuleFloor" type="StaticBody3D" parent="NormalCorridor"]
+position = Vector3(5.95, -0.1, 7.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="NormalCorridor/VestibuleFloor"]
+mesh = SubResource("MVestFloor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NormalCorridor/VestibuleFloor"]
+shape = SubResource("SVestFloor")
+
+[node name="VestibuleCeiling" type="StaticBody3D" parent="NormalCorridor"]
+position = Vector3(5.95, 2.65, 7.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="NormalCorridor/VestibuleCeiling"]
+mesh = SubResource("MVestCeiling")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NormalCorridor/VestibuleCeiling"]
+shape = SubResource("SVestCeiling")
+
+[node name="VestibuleFront" type="StaticBody3D" parent="NormalCorridor"]
+position = Vector3(5.95, 1.3, 6.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="NormalCorridor/VestibuleFront"]
+mesh = SubResource("MVestSide")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NormalCorridor/VestibuleFront"]
+shape = SubResource("SVestSide")
+
+[node name="VestibuleBack" type="StaticBody3D" parent="NormalCorridor"]
+position = Vector3(5.95, 1.3, 8.3)
+
+[node name="Mesh" type="MeshInstance3D" parent="NormalCorridor/VestibuleBack"]
+mesh = SubResource("MVestSide")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NormalCorridor/VestibuleBack"]
+shape = SubResource("SVestSide")
+
+[node name="VestibuleEnd" type="StaticBody3D" parent="NormalCorridor"]
+position = Vector3(6.85, 1.3, 7.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="NormalCorridor/VestibuleEnd"]
+mesh = SubResource("MVestBack")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NormalCorridor/VestibuleEnd"]
+shape = SubResource("SVestBack")
+
+[node name="LoopDoor" parent="NormalCorridor" instance=ExtResource("Door")]
+position = Vector3(5.2, 0, 7.4)
+rotation = Vector3(0, 1.5708, 0)

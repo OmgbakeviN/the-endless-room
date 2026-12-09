@@ -1,0 +1,30 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/decor/burgundy_manor_rug.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/decor/framed_manor_landscape.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/decor/framed_botanical_print.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/decor/manor_sideboard.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/decor/study_desk_accessories.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/decor/dried_branch_vase.tscn" id="6"]
+
+[node name="StudyDecorSet" type="Node3D"]
+
+[node name="Rug" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0.001, 0.42)
+
+[node name="ManorPainting" parent="." instance=ExtResource("2")]
+position = Vector3(0, 1.96, -2.79)
+
+[node name="BotanicalPrint" parent="." instance=ExtResource("3")]
+position = Vector3(2.79, 1.93, 0.0)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Sideboard" parent="." instance=ExtResource("4")]
+position = Vector3(-2.49, 0, 1.6)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="DeskAccessories" parent="." instance=ExtResource("5")]
+position = Vector3(0, 0.78, -2.25)
+
+[node name="Vase" parent="." instance=ExtResource("6")]
+position = Vector3(-2.49, 0.89, 1.6)

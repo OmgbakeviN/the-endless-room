@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/manor/wainscot.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/manor/trim.tres" id="2"]
+
+[sub_resource type="QuadMesh" id="Panel"]
+material = ExtResource("1")
+size = Vector2(5.6, 0.90)
+
+[sub_resource type="BoxMesh" id="Base"]
+material = ExtResource("2")
+size = Vector3(5.6, 0.12, 0.045)
+
+[sub_resource type="BoxMesh" id="Cap"]
+material = ExtResource("2")
+size = Vector3(5.6, 0.10, 0.055)
+
+[node name="WainscotWall" type="Node3D"]
+
+[node name="Panel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.50, 0)
+mesh = SubResource("Panel")
+
+[node name="Baseboard" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.06, 0.012)
+mesh = SubResource("Base")
+
+[node name="TopRail" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.95, 0.012)
+mesh = SubResource("Cap")

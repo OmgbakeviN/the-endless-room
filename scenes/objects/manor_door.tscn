@@ -1,0 +1,220 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://scripts/manor_door.gd" id="1"]
+
+[ext_resource type="PackedScene" path="res://assets/models/manor/manor_door_leaf.glb" id="2"]
+
+[ext_resource type="Material" path="res://assets/materials/manor/trim.tres" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="FrameMat"]
+albedo_color = Color(0.215, 0.097, 0.038, 1)
+roughness = 0.85
+
+[sub_resource type="BoxShape3D" id="LeafShape"]
+size = Vector3(1.19, 2.24, 0.095)
+
+[sub_resource type="BoxShape3D" id="TargetShape"]
+size = Vector3(1.20, 2.20, 0.23)
+
+[sub_resource type="BoxShape3D" id="ClearShape"]
+size = Vector3(1.34, 2.30, 1.46)
+
+[sub_resource type="BoxMesh" id="LeftJambMesh"]
+material = SubResource("FrameMat")
+size = Vector3(0.12, 2.3, 0.21)
+
+[sub_resource type="BoxShape3D" id="LeftJambShape"]
+size = Vector3(0.12, 2.3, 0.21)
+
+[sub_resource type="BoxMesh" id="RightJambMesh"]
+material = SubResource("FrameMat")
+size = Vector3(0.12, 2.3, 0.21)
+
+[sub_resource type="BoxShape3D" id="RightJambShape"]
+size = Vector3(0.12, 2.3, 0.21)
+
+[sub_resource type="BoxMesh" id="HeadJambMesh"]
+material = SubResource("FrameMat")
+size = Vector3(1.48, 0.1, 0.21)
+
+[sub_resource type="BoxShape3D" id="HeadJambShape"]
+size = Vector3(1.48, 0.1, 0.21)
+
+[sub_resource type="BoxMesh" id="RoomLeftCasingMesh"]
+material = ExtResource("3")
+size = Vector3(0.14, 2.38, 0.06)
+
+[sub_resource type="BoxMesh" id="RoomLeftMouldingMesh"]
+material = SubResource("FrameMat")
+size = Vector3(0.045, 2.38, 0.025)
+
+[sub_resource type="BoxMesh" id="RoomRightCasingMesh"]
+material = ExtResource("3")
+size = Vector3(0.14, 2.38, 0.06)
+
+[sub_resource type="BoxMesh" id="RoomRightMouldingMesh"]
+material = SubResource("FrameMat")
+size = Vector3(0.045, 2.38, 0.025)
+
+[sub_resource type="BoxMesh" id="RoomHeaderMesh"]
+material = ExtResource("3")
+size = Vector3(1.56, 0.15, 0.07)
+
+[sub_resource type="BoxMesh" id="RoomCrownMesh"]
+material = SubResource("FrameMat")
+size = Vector3(1.66, 0.06, 0.105)
+
+[sub_resource type="BoxMesh" id="HallLeftCasingMesh"]
+material = ExtResource("3")
+size = Vector3(0.14, 2.38, 0.06)
+
+[sub_resource type="BoxMesh" id="HallLeftMouldingMesh"]
+material = SubResource("FrameMat")
+size = Vector3(0.045, 2.38, 0.025)
+
+[sub_resource type="BoxMesh" id="HallRightCasingMesh"]
+material = ExtResource("3")
+size = Vector3(0.14, 2.38, 0.06)
+
+[sub_resource type="BoxMesh" id="HallRightMouldingMesh"]
+material = SubResource("FrameMat")
+size = Vector3(0.045, 2.38, 0.025)
+
+[sub_resource type="BoxMesh" id="HallHeaderMesh"]
+material = ExtResource("3")
+size = Vector3(1.56, 0.15, 0.07)
+
+[sub_resource type="BoxMesh" id="HallCrownMesh"]
+material = SubResource("FrameMat")
+size = Vector3(1.66, 0.06, 0.105)
+
+[node name="ManorDoor" type="Node3D"]
+script = ExtResource("1")
+
+[node name="LeftJamb" type="StaticBody3D" parent="."]
+position = Vector3(-0.68, 1.15, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftJamb"]
+mesh = SubResource("LeftJambMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftJamb"]
+shape = SubResource("LeftJambShape")
+
+[node name="RightJamb" type="StaticBody3D" parent="."]
+position = Vector3(0.68, 1.15, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightJamb"]
+mesh = SubResource("RightJambMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightJamb"]
+shape = SubResource("RightJambShape")
+
+[node name="HeadJamb" type="StaticBody3D" parent="."]
+position = Vector3(0, 2.35, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="HeadJamb"]
+mesh = SubResource("HeadJambMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadJamb"]
+shape = SubResource("HeadJambShape")
+
+[node name="RoomLeftCasing" type="MeshInstance3D" parent="."]
+position = Vector3(-0.71, 1.19, -0.126)
+mesh = SubResource("RoomLeftCasingMesh")
+
+[node name="RoomLeftMoulding" type="MeshInstance3D" parent="."]
+position = Vector3(-0.71, 1.19, -0.15624)
+mesh = SubResource("RoomLeftMouldingMesh")
+
+[node name="RoomRightCasing" type="MeshInstance3D" parent="."]
+position = Vector3(0.71, 1.19, -0.126)
+mesh = SubResource("RoomRightCasingMesh")
+
+[node name="RoomRightMoulding" type="MeshInstance3D" parent="."]
+position = Vector3(0.71, 1.19, -0.15624)
+mesh = SubResource("RoomRightMouldingMesh")
+
+[node name="RoomHeader" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.37, -0.126)
+mesh = SubResource("RoomHeaderMesh")
+
+[node name="RoomCrown" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.475, -0.126)
+mesh = SubResource("RoomCrownMesh")
+
+[node name="HallLeftCasing" type="MeshInstance3D" parent="."]
+position = Vector3(-0.71, 1.19, 0.126)
+mesh = SubResource("HallLeftCasingMesh")
+
+[node name="HallLeftMoulding" type="MeshInstance3D" parent="."]
+position = Vector3(-0.71, 1.19, 0.15624)
+mesh = SubResource("HallLeftMouldingMesh")
+
+[node name="HallRightCasing" type="MeshInstance3D" parent="."]
+position = Vector3(0.71, 1.19, 0.126)
+mesh = SubResource("HallRightCasingMesh")
+
+[node name="HallRightMoulding" type="MeshInstance3D" parent="."]
+position = Vector3(0.71, 1.19, 0.15624)
+mesh = SubResource("HallRightMouldingMesh")
+
+[node name="HallHeader" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.37, 0.126)
+mesh = SubResource("HallHeaderMesh")
+
+[node name="HallCrown" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.475, 0.126)
+mesh = SubResource("HallCrownMesh")
+
+[node name="DoorLeaf" type="AnimatableBody3D" parent="."]
+position = Vector3(-0.595, 0, 0)
+
+[node name="Visual" parent="DoorLeaf" instance=ExtResource("2")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorLeaf"]
+position = Vector3(0.60, 1.145, 0)
+shape = SubResource("LeafShape")
+
+[node name="InteractionTarget" type="Area3D" parent="."]
+position = Vector3(0, 1.15, 0)
+collision_layer = 524288
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionTarget"]
+shape = SubResource("TargetShape")
+
+[node name="SwingClearance" type="Area3D" parent="."]
+position = Vector3(0, 1.15, 0.61)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SwingClearance"]
+shape = SubResource("ClearShape")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+layer = 15
+
+[node name="Prompt" type="Label" parent="Interface"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = 30.0
+offset_right = 180.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.90, 0.76, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.05, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "[E] Ouvrir"
+horizontal_alignment = 1
+vertical_alignment = 1

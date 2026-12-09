@@ -1,0 +1,32 @@
+# Godot 4
+.godot/
+*.tmp
+
+# Godot exports
+/export/
+/exports/
+/build/
+/builds/
+export_credentials.cfg
+
+# Blender backups
+*.blend1
+*.blend2
+
+# IDE
+.vscode/
+.idea/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# Archives des mises à jour
+*.zip
+
+# Environment variables
+.env
+.env.local

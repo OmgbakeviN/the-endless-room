@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/manor/ivory_plaster.jpg" id="1"]
+
+[resource]
+albedo_texture = ExtResource("1")
+metallic = 0.0
+roughness = 0.95
+uv1_scale = Vector3(6, 4, 1)
+texture_repeat = true

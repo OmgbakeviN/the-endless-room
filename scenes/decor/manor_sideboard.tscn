@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/manor/manor_sideboard.glb" id="1"]
+
+[sub_resource type="BoxShape3D" id="Box"]
+size = Vector3(1.02, 0.89, 0.54)
+
+[node name="ManorSideboard" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.445, 0.02)
+shape = SubResource("Box")
+
+[node name="Model" parent="." instance=ExtResource("1")]

@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_01/greybox_player.gd" id="1"]
+
+[sub_resource type="CapsuleShape3D" id="PlayerCapsule"]
+radius = 0.29
+height = 1.72
+
+[node name="GreyboxPlayer" type="CharacterBody3D"]
+script = ExtResource("1")
+floor_snap_length = 0.2
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.86, 0)
+shape = SubResource("PlayerCapsule")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 1.62, 0)
+current = true
+fov = 75.0
+near = 0.055

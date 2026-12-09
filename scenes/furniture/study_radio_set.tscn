@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/furniture/walnut_radio_table.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/furniture/vintage_radio.tscn" id="2"]
+
+[node name="StudyRadioSet" type="Node3D"]
+
+[node name="Table" parent="." instance=ExtResource("1")]
+
+[node name="Radio" parent="." instance=ExtResource("2")]
+position = Vector3(0, 0.6775, 0)

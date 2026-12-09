@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://33lef1q4sdic"]
+
+[ext_resource type="Material" path="res://assets/materials/manor/floor.tres" id="1_8e52v"]
+[ext_resource type="PackedScene" uid="uid://uq37h0uwq6wn" path="res://scenes/player/player.tscn" id="1_p6j55"]
+[ext_resource type="Material" path="res://assets/materials/manor/ceiling.tres" id="2_gghtt"]
+[ext_resource type="Material" path="res://assets/materials/manor/wall.tres" id="3_8t7w5"]
+[ext_resource type="PackedScene" path="res://scenes/furniture/study_desk_set.tscn" id="6_8t7w5"]
+[ext_resource type="PackedScene" path="res://scenes/architecture/wainscot_wall.tscn" id="6_gghtt"]
+[ext_resource type="PackedScene" path="res://scenes/furniture/study_lounge_set.tscn" id="7_8t7w5"]
+[ext_resource type="PackedScene" path="res://scenes/decor/study_decor_set.tscn" id="8_qmrvo"]
+[ext_resource type="PackedScene" path="res://scenes/architecture/south_wall_with_manor_door.tscn" id="9_o52kb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_al4r6"]
+size = Vector3(6, 0.2, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_al4r6"]
+size = Vector3(6, 0.2, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5kuey"]
+size = Vector3(6, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5kuey"]
+size = Vector3(6, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b6uar"]
+size = Vector3(0.2, 3, 5.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ralei"]
+size = Vector3(0.2, 3, 5.6)
+
+[sub_resource type="Environment" id="Environment_al4r6"]
+ambient_light_source = 2
+ambient_light_color = Color(0.78431374, 0.7137255, 0.6039216, 1)
+ambient_light_energy = 0.4
+
+[node name="PrototypeRoom" type="Node3D" unique_id=998967880]
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=609822283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+material_override = ExtResource("1_8e52v")
+mesh = SubResource("BoxMesh_al4r6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1177470519]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=2017556171]
+shape = SubResource("BoxShape3D_al4r6")
+
+[node name="Ceiling" type="MeshInstance3D" parent="." unique_id=1825982426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+material_override = ExtResource("2_gghtt")
+mesh = SubResource("BoxMesh_al4r6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ceiling" unique_id=476010805]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling/StaticBody3D" unique_id=400776548]
+shape = SubResource("BoxShape3D_al4r6")
+
+[node name="WallNorth" type="MeshInstance3D" parent="." unique_id=724302336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2.9)
+material_override = ExtResource("3_8t7w5")
+mesh = SubResource("BoxMesh_5kuey")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="WallNorth" unique_id=640725775]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallNorth/StaticBody3D" unique_id=189890515]
+shape = SubResource("BoxShape3D_5kuey")
+
+[node name="WallEast" type="MeshInstance3D" parent="." unique_id=266672461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 1.5, 0)
+material_override = ExtResource("3_8t7w5")
+mesh = SubResource("BoxMesh_b6uar")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="WallEast" unique_id=374744646]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallEast/StaticBody3D" unique_id=1600557461]
+shape = SubResource("BoxShape3D_ralei")
+
+[node name="WallWest" type="MeshInstance3D" parent="." unique_id=1825560391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 1.5, 0)
+material_override = ExtResource("3_8t7w5")
+mesh = SubResource("BoxMesh_b6uar")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="WallWest" unique_id=1162661552]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallWest/StaticBody3D" unique_id=1374553033]
+shape = SubResource("BoxShape3D_ralei")
+
+[node name="DeskLight" type="OmniLight3D" parent="." unique_id=254223792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.25, -2.1)
+light_color = Color(1, 0.8, 0.53333336, 1)
+light_energy = 1.4
+light_specular = 0.2
+omni_range = 4.5
+omni_attenuation = 1.2
+
+[node name="TestCamera" type="Camera3D" parent="." unique_id=729429143]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 1.7, 2.3)
+
+[node name="Player" parent="." unique_id=1662602462 instance=ExtResource("1_p6j55")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0.05, 0)
+
+[node name="WainscotNorth" parent="." unique_id=1701111131 instance=ExtResource("6_gghtt")]
+transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.78)
+
+[node name="WainscotEast" parent="." unique_id=1617515207 instance=ExtResource("6_gghtt")]
+transform = Transform3D(-4.502273e-08, 0, -1, 0, 1, 0, 1.03, 0, -4.371139e-08, 2.78, 0, 0)
+
+[node name="WainscotWest" parent="." unique_id=176115870 instance=ExtResource("6_gghtt")]
+transform = Transform3D(-4.502273e-08, 0, 1, 0, 1, 0, -1.03, 0, -4.371139e-08, -2.78, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=99622519]
+environment = SubResource("Environment_al4r6")
+
+[node name="StudyDeskSet" parent="." unique_id=1067757286 instance=ExtResource("6_8t7w5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+
+[node name="StudyLoungeSet" parent="." unique_id=1093096646 instance=ExtResource("7_8t7w5")]
+
+[node name="StudyDecorSet" parent="." unique_id=1150482847 instance=ExtResource("8_qmrvo")]
+
+[node name="SouthWallWithManorDoor" parent="." unique_id=68030494 instance=ExtResource("9_o52kb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.9)
