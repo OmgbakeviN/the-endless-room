@@ -4,6 +4,20 @@ extends CharacterBody3D
 @export var mouse_sensitivity: float = 0.0025
 @onready var camera: Camera3D = $Camera3D
 var controls_enabled: bool = true
+signal footstep(world_position: Vector3)
+const STEP_DISTANCE := 0.68
+var step_distance := 0.0
+
+func _accumulate_footsteps(distance: float, grounded: bool) -> void:
+	if not grounded or not controls_enabled:
+		step_distance = 0.0
+		return
+	if distance <= 0.001:
+		return
+	step_distance += distance
+	if step_distance >= STEP_DISTANCE:
+		step_distance = fmod(step_distance, STEP_DISTANCE)
+		footstep.emit(global_position)
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -26,6 +40,7 @@ func _pressed(a: Key, b: Key) -> bool:
 func _physics_process(delta: float) -> void:
 	if not controls_enabled:
 		velocity = Vector3.ZERO
+		step_distance = 0.0
 		return
 	var direction := Vector3.ZERO
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -40,9 +55,13 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= 9.8 * delta
 	else:
 		velocity.y = 0.0
+	var before := global_position
 	move_and_slide()
+	var movement := global_position - before
+	_accumulate_footsteps(Vector2(movement.x, movement.z).length(), is_on_floor())
 
 func teleport_to(marker: Marker3D) -> void:
+	step_distance = 0.0
 	global_transform = marker.global_transform
 	camera.rotation = Vector3.ZERO
 	velocity = Vector3.ZERO

@@ -3,6 +3,10 @@ extends RefCounted
 const CATALOG: Array[String] = ["A01", "A03", "A22", "A30", "A33", "A36",
 	"A41", "A42", "A43", "A44", "A45", "A46", "A47", "A48", "A49", "A50",
 	"A51", "A52", "A53", "A54", "A55", "A56", "A57", "A58", "A59", "A60", "A61", "A62"]
+const Persistent = preload("res://scripts/level_01/persistent_anomalies.gd")
+var surveillance: SubViewport
+var stage := 0
+var history: Array[Dictionary] = []
 var state
 var current_id: String = ""
 var rng := RandomNumberGenerator.new()
@@ -13,17 +17,35 @@ func _init(room_state) -> void:
 	rng.randomize()
 
 func next_round(probability: float = 0.5) -> void:
+	if probability > 0.0 and current_id in Persistent.IDS and stage < 3:
+		apply(current_id, stage + 1)
+		return
 	var id := ""
 	if rng.randf() < clampf(probability, 0.0, 1.0):
 		var choices := CATALOG.duplicate()
+		if rng.randf() < 0.36: choices.assign(Persistent.IDS)
 		choices.erase(last_random_id)
 		id = choices[rng.randi_range(0, choices.size() - 1)]
 		last_random_id = id
 	apply(id)
 
-func apply(id: String) -> void:
+func record(choice: bool, correct: bool) -> void:
+	history.append({"id": current_id, "stage": stage, "choice": choice, "correct": correct})
+	if history.size() > 128: history.pop_front()
+
+func apply(id: String, evolution: int = 1) -> void:
+	if is_instance_valid(surveillance):
+		surveillance.queue_free()
+		surveillance = null
 	state.restore()
 	current_id = ""
+	stage = 0
+	if id in Persistent.IDS:
+		stage = clampi(evolution, 1, 3)
+		Persistent.apply(state, id, stage)
+		if id == "P02" and stage == 3: _surveillance_screen()
+		current_id = id
+		return
 	match id:
 		"A01":
 			state.disappear(state.object("Remote"))
@@ -91,3 +113,23 @@ func apply(id: String) -> void:
 
 func has_anomaly() -> bool:
 	return not current_id.is_empty()
+
+func _surveillance_screen() -> void:
+	var tv: Node3D = state.object("Television")
+	var overlay: MeshInstance3D = tv.get_node("TVVisitor")
+	surveillance = SubViewport.new()
+	surveillance.size = Vector2i(256, 144)
+	surveillance.render_target_update_mode = SubViewport.UPDATE_ONCE
+	surveillance.world_3d = tv.get_world_3d()
+	tv.add_child(surveillance)
+	var cam := Camera3D.new()
+	surveillance.add_child(cam)
+	cam.global_position = Vector3(5.4, 2.95, 4.7)
+	cam.look_at(Vector3(0, 0.9, -0.6), Vector3.UP)
+	cam.fov = 74.0
+	cam.current = true
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.albedo_texture = surveillance.get_texture()
+	material.albedo_color = Color(.72,.77,.64)
+	overlay.material_override = material

@@ -15,6 +15,8 @@ func meshes(node: Node) -> Array[MeshInstance3D]:
 
 func run():
 	var level = load("res://scenes/levels/level_01/level_01_greybox.tscn").instantiate()
+	# Audio has a dedicated test; keep unrelated regression tests silent.
+	level.gameplay_audio_enabled = false
 	root.add_child(level)
 	await physics_frame
 	level.player.controls_enabled = false
@@ -60,14 +62,16 @@ func run():
 	var seen := {}
 	var previous := ""
 	var no_repeat := true
+	var previous_stage := 0
 	a.rng.seed = 981
 	for i in range(500):
 		a.next_round(1.0)
 		seen[a.current_id] = true
-		no_repeat = no_repeat and a.current_id != previous
+		no_repeat = no_repeat and (a.current_id != previous or (a.current_id in a.Persistent.IDS and a.stage == previous_stage + 1))
+		previous_stage = a.stage
 		previous = a.current_id
-	check(seen.size() == a.CATALOG.size(), "all catalog anomalies available via random draw")
-	check(no_repeat, "successive generated anomalies not identical")
+	check(seen.size() == a.CATALOG.size() + a.Persistent.IDS.size(), "all classic and persistent anomalies available via random draw")
+	check(no_repeat, "repeat IDs only when persistent chain advances")
 	a.apply("")
 	check(not a.has_anomaly(), "normal reset")
 	await physics_frame

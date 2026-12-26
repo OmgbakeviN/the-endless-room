@@ -15,6 +15,8 @@ func visible_meshes(node: Node) -> Array[MeshInstance3D]:
 
 func run():
 	var level = load("res://scenes/levels/level_01/level_01_greybox.tscn").instantiate()
+	# Audio has a dedicated test; keep unrelated regression tests silent.
+	level.gameplay_audio_enabled = false
 	root.add_child(level)
 	await physics_frame
 	level.player.controls_enabled = false

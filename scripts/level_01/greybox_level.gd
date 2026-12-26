@@ -2,8 +2,15 @@ extends Node3D
 ## Level 01: playable observation loop. Scene and physics remain independent of rules.
 const RoomState = preload("res://scripts/level_01/room_state_manager.gd")
 const Anomalies = preload("res://scripts/level_01/anomaly_manager.gd")
+const GameplayAudio = preload("res://scripts/level_01/gameplay_audio.gd")
+const Horror = preload("res://scripts/level_01/horror_director.gd")
+@export var horror_debug_preview: bool = false
+@export var horror_enabled: bool = true
+@export var horror_reduced_intensity: bool = false
 const LoopRules = preload("res://scripts/level_01/loop_manager.gd")
 @export_range(0.0, 1.0, 0.05) var anomaly_probability: float = 0.5
+@export var gameplay_audio_enabled: bool = true
+@export_range(-24.0, 6.0, 0.5) var gameplay_audio_gain_db: float = 0.0
 @onready var player = $Player
 @onready var room_spawn: Marker3D = $EndlessRoom/Spawn
 @onready var return_spawn: Marker3D = $TransitionCorridors/ReturnSpawn
@@ -17,6 +24,9 @@ const LoopRules = preload("res://scripts/level_01/loop_manager.gd")
 @onready var sign_a: Label3D = $EndlessRoom/Architecture/AnomalyDoor/Title
 @onready var sign_b: Label3D = $EndlessRoom/Architecture/NormalDoor/Title
 
+var gameplay_audio
+var horror
+var preview_indices := [0,0,0,0]
 var room_state = RoomState.new()
 var anomalies
 var loop
@@ -41,6 +51,15 @@ func _ready() -> void:
 	prompt.hide()
 	note_ui.hide()
 	_update_counter()
+	gameplay_audio = GameplayAudio.new()
+	gameplay_audio.name = "GameplayAudio"
+	add_child(gameplay_audio)
+	gameplay_audio.configure(self, gameplay_audio_enabled, gameplay_audio_gain_db)
+	horror = Horror.new()
+	horror.name = "HorrorDirector"
+	add_child(horror)
+	horror.configure(self, horror_enabled)
+	horror.reduced_intensity = horror_reduced_intensity
 
 func _physics_process(_delta: float) -> void:
 	focused_door = null
@@ -92,7 +111,9 @@ func _on_exit(body: Node3D, choice: String) -> void:
 
 func _transition(choice: String) -> void:
 	# Only called after crossing a real open terminal door, outside the room.
+	horror.clear_event()
 	last_result = loop.submit(choice == "ANOMALIE")
+	horror.begin_round(loop.phase == LoopRules.Phase.PLAY)
 	player.teleport_to(return_spawn)
 	anomaly_door.reset_closed()
 	normal_door.reset_closed()
@@ -119,12 +140,14 @@ func _open_note() -> void:
 		note_label.text = "ÉPREUVE RÉUSSIE.\n\n8 / 8 — TERMINÉ\n\n[E] Fermer"
 	else:
 		note_label.text = "OBSERVE. SOUVIENS-TOI.\n\nLa salle originale est ton point de référence.\nSi un objet change, emprunte ANOMALIE.\nSi rien ne change, emprunte AUCUNE ANOMALIE.\nIgnore les apparitions et les événements temporaires.\n\nLa première traversée normale commence l'épreuve.\nHuit bonnes décisions consécutives pour sortir.\nUne erreur te ramène à la salle originale.\n\n[E] Fermer"
+	if gameplay_audio != null: gameplay_audio.play_note()
 	note_ui.show()
 	crosshair.hide()
 	prompt.hide()
 	player.controls_enabled = false
 
 func _close_note() -> void:
+	if gameplay_audio != null: gameplay_audio.play_note()
 	note_ui.hide()
 	crosshair.show()
 	player.controls_enabled = true
@@ -144,10 +167,33 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			elif focused_door != null and loop.phase != LoopRules.Phase.COMPLETE:
 				focused_door.interact(player)
 				get_viewport().set_input_as_handled()
+		elif horror_debug_preview and event.keycode in [KEY_F7, KEY_F8, KEY_F9, KEY_F10, KEY_F11] and loop.phase == LoopRules.Phase.PLAY:
+			horror.clear_event()
+			match event.keycode:
+				KEY_F7:
+					var id: String = anomalies.Persistent.IDS[floori(preview_indices[0] / 3.0) % anomalies.Persistent.IDS.size()]
+					anomalies.apply(id, preview_indices[0] % 3 + 1)
+					print("Preview ", id, " stage ", anomalies.stage)
+					preview_indices[0] += 1
+				KEY_F8, KEY_F9, KEY_F10:
+					var i: int = [KEY_F8,KEY_F9,KEY_F10].find(event.keycode)+1
+					var ids: Array = [[],horror.VISITORS,horror.PRESENCES,horror.SCREAMERS][i]
+					var id: String = ids[preview_indices[i] % ids.size()]
+					if horror.start_event(id):
+						print("Preview ",id)
+						preview_indices[i] += 1
+				KEY_F11:
+					anomalies.apply("")
+			get_viewport().set_input_as_handled()
 		elif event.keycode == KEY_R:
 			reset_level()
 
 func reset_level() -> void:
+	if gameplay_audio != null: gameplay_audio.reset_audio()
+	if horror != null:
+		horror.begin_round(false)
+		horror.scare_cooldown = 22.0
+	anomalies.history.clear()
 	loop.reset()
 	player.teleport_to(room_spawn)
 	anomaly_door.reset_closed()

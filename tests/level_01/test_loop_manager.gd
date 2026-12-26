@@ -22,6 +22,8 @@ func submit(choice: bool) -> void:
 
 func run() -> void:
 	level = load("res://scenes/levels/level_01/level_01_greybox.tscn").instantiate()
+	# Audio has a dedicated test; keep unrelated regression tests silent.
+	level.gameplay_audio_enabled = false
 	root.add_child(level)
 	player = level.player
 	await physics_frame

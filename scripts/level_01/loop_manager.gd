@@ -25,6 +25,7 @@ func submit(choice_anomaly: bool) -> String:
 		phase = Phase.PLAY
 		anomaly.next_round(probability)
 		return "started"
+	anomaly.record(choice_anomaly, choice_anomaly == anomaly.has_anomaly())
 	if choice_anomaly != anomaly.has_anomaly():
 		reset()
 		return "incorrect"
